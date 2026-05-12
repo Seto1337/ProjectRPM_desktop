@@ -1,0 +1,78 @@
+<Window x:Class="monopolyDesktop.BoardCellEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Клетка поля" Height="520" Width="480"
+        WindowStartupLocation="CenterOwner"
+        Background="#e8e0d5" ResizeMode="CanResizeWithGrip">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="20">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <TextBlock Grid.Row="0" Text="Позиция (0–39)" Margin="0,0,0,4"/>
+            <TextBox x:Name="TbPosition" Grid.Row="1" Padding="6,4" Margin="0,0,0,8"/>
+            <TextBlock Grid.Row="2" Text="Тип клетки" Margin="0,0,0,4"/>
+            <ComboBox x:Name="CbType" Grid.Row="3" Width="220" HorizontalAlignment="Left" Margin="0,0,0,8" SelectedIndex="0">
+                <ComboBoxItem Content="start"/>
+                <ComboBoxItem Content="property"/>
+                <ComboBoxItem Content="railroad"/>
+                <ComboBoxItem Content="utility"/>
+                <ComboBoxItem Content="tax"/>
+                <ComboBoxItem Content="chance"/>
+                <ComboBoxItem Content="chest"/>
+                <ComboBoxItem Content="jail"/>
+                <ComboBoxItem Content="go_to_jail"/>
+                <ComboBoxItem Content="free_parking"/>
+            </ComboBox>
+            <TextBlock Grid.Row="4" Text="Название" Margin="0,0,0,4"/>
+            <TextBox x:Name="TbName" Grid.Row="5" Padding="6,4" Margin="0,0,0,8"/>
+            <TextBlock Grid.Row="6" Text="Цена / Налог / Ренты (для property/railroad/utility/tax)" Margin="0,0,0,4"/>
+            <Grid Grid.Row="7" Margin="0,0,0,8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="Цена" FontSize="11"/>
+                    <TextBox x:Name="TbPrice" Padding="4,2" Margin="0,0,0,4"/>
+                    <TextBlock Text="Налог (tax_amount)" FontSize="11"/>
+                    <TextBox x:Name="TbTaxAmount" Padding="4,2" Margin="0,0,0,4"/>
+                    <TextBlock Text="Рента базовая" FontSize="11"/>
+                    <TextBox x:Name="TbRentBase" Padding="4,2" Margin="0,0,0,4"/>
+                    <TextBlock Text="Рента 1 дом" FontSize="11"/>
+                    <TextBox x:Name="TbRent1House" Padding="4,2" Margin="0,0,0,4"/>
+                    <TextBlock Text="Рента 2 дома" FontSize="11"/>
+                    <TextBox x:Name="TbRent2House" Padding="4,2" Margin="0,0,0,4"/>
+                    <TextBlock Text="Рента 3 дома" FontSize="11"/>
+                    <TextBox x:Name="TbRent3House" Padding="4,2" Margin="0,0,0,4"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Margin="12,0,0,0">
+                    <TextBlock Text="Рента 4 дома" FontSize="11"/>
+                    <TextBox x:Name="TbRent4House" Padding="4,2" Margin="0,0,0,4"/>
+                    <TextBlock Text="Рента отель" FontSize="11"/>
+                    <TextBox x:Name="TbRentHotel" Padding="4,2" Margin="0,0,0,4"/>
+                    <TextBlock Text="Цена дома" FontSize="11"/>
+                    <TextBox x:Name="TbHousePrice" Padding="4,2" Margin="0,0,0,4"/>
+                    <TextBlock Text="Цвет группы (color_group)" FontSize="11"/>
+                    <TextBox x:Name="TbColorGroup" Padding="4,2" Margin="0,0,0,4"/>
+                </StackPanel>
+            </Grid>
+            <StackPanel Grid.Row="8" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+                <Button x:Name="BtnOk" Content="OK" Width="90" Height="28" Margin="0,0,8,0" Click="BtnOk_Click" IsDefault="True"/>
+                <Button Content="Отмена" Width="90" Height="28" IsCancel="True" Click="BtnCancel_Click"/>
+            </StackPanel>
+        </Grid>
+    </ScrollViewer>
+</Window>

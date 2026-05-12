@@ -1,0 +1,222 @@
+<Window x:Class="monopolyDesktop.DashboardWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="Админ-панель — Дашборд"
+        Height="620"
+        Width="1000"
+        WindowStartupLocation="CenterScreen"
+        Background="#1a3c34">
+    <Window.Resources>
+        <Style x:Key="DashboardButton" TargetType="Button">
+            <Setter Property="Background" Value="#2d5a4e"/>
+            <Setter Property="Foreground" Value="#e8e0d5"/>
+            <Setter Property="BorderBrush" Value="#1a3c34"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="12,8"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#3d6a5e"/>
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Background" Value="#9e9e9e"/>
+                    <Setter Property="Foreground" Value="#666"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="DataGridColumnHeaderStyle" TargetType="DataGridColumnHeader">
+            <Setter Property="Background" Value="#2d5a4e"/>
+            <Setter Property="Foreground" Value="#e8e0d5"/>
+            <Setter Property="Padding" Value="12,10"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="BorderBrush" Value="#1a3c34"/>
+            <Setter Property="BorderThickness" Value="0,0,1,0"/>
+        </Style>
+        <Style x:Key="DataGridRowStyle" TargetType="DataGridRow">
+            <Style.Triggers>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="#a8c4b8"/>
+                    <Setter Property="Foreground" Value="#1a3c34"/>
+                </Trigger>
+                <MultiTrigger>
+                    <MultiTrigger.Conditions>
+                        <Condition Property="IsMouseOver" Value="True"/>
+                        <Condition Property="IsSelected" Value="False"/>
+                    </MultiTrigger.Conditions>
+                    <Setter Property="Background" Value="#e0d9cf"/>
+                </MultiTrigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="BrandDataGrid" TargetType="DataGrid">
+            <Setter Property="Background" Value="#f8f6f2"/>
+            <Setter Property="BorderBrush" Value="#c4b59a"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="RowBackground" Value="#ffffff"/>
+            <Setter Property="AlternatingRowBackground" Value="#f0ebe3"/>
+            <Setter Property="GridLinesVisibility" Value="Horizontal"/>
+            <Setter Property="HorizontalGridLinesBrush" Value="#e0d9cf"/>
+            <Setter Property="HeadersVisibility" Value="Column"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="RowHeight" Value="36"/>
+            <Setter Property="ColumnHeaderStyle" Value="{StaticResource DataGridColumnHeaderStyle}"/>
+            <Setter Property="RowStyle" Value="{StaticResource DataGridRowStyle}"/>
+        </Style>
+    </Window.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="#234a40" Padding="20,14" BorderBrush="#c4b59a" BorderThickness="0,0,0,2">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="Монополия — Админ-панель" FontSize="18" FontWeight="Bold" Foreground="#e8e0d5" />
+                    <TextBlock x:Name="TextAdminName" Margin="20,0,0,0" FontSize="14" Foreground="#e8e0d5" VerticalAlignment="Center" />
+                </StackPanel>
+                <Button x:Name="ButtonLogout" Grid.Column="1" Content="Выйти" Style="{StaticResource DashboardButton}" Click="ButtonLogout_Click"/>
+            </Grid>
+        </Border>
+
+        <TabControl Grid.Row="1" Margin="20" Background="#e8e0d5" BorderBrush="#c4b59a" BorderThickness="2">
+            <TabItem Header="Пользователи">
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                        <Button x:Name="BtnRefreshUsers" Content="Обновить" Style="{StaticResource DashboardButton}" Margin="0,0,8,0" Click="BtnRefreshUsers_Click"/>
+                        <Button x:Name="BtnAddUser" Content="Добавить пользователя" Style="{StaticResource DashboardButton}" Margin="0,0,8,0" Click="BtnAddUser_Click"/>
+                        <Button x:Name="BtnEditUser" Content="Изменить" Style="{StaticResource DashboardButton}" Margin="0,0,8,0" Click="BtnEditUser_Click"/>
+                        <Button x:Name="BtnDeleteUser" Content="Удалить" Style="{StaticResource DashboardButton}" Margin="0,0,8,0" Click="BtnDeleteUser_Click"/>
+                        <Button x:Name="BtnUserBalance" Content="Изменить баланс" Style="{StaticResource DashboardButton}" Click="BtnUserBalance_Click"/>
+                    </StackPanel>
+                    <DataGrid x:Name="UsersGrid" Grid.Row="1" Style="{StaticResource BrandDataGrid}" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single" SelectionUnit="FullRow"
+                              CanUserAddRows="False" CanUserDeleteRows="False">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Имя" Binding="{Binding username}" Width="120" />
+                            <DataGridTextColumn Header="Email" Binding="{Binding email}" Width="180" />
+                            <DataGridTextColumn Header="Роль" Binding="{Binding role_name}" Width="80" />
+                            <DataGridTextColumn Header="Баланс" Binding="{Binding shop_balance}" Width="80" />
+                            <DataGridTextColumn Header="Игр" Binding="{Binding games_played}" Width="60" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+            <TabItem Header="Магазин">
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                        <Button x:Name="BtnRefreshShop" Content="Обновить" Style="{StaticResource DashboardButton}" Margin="0,0,8,0" Click="BtnRefreshShop_Click"/>
+                        <Button x:Name="BtnAddItem" Content="Добавить предмет" Style="{StaticResource DashboardButton}" Margin="0,0,8,0" Click="BtnAddItem_Click"/>
+                        <Button x:Name="BtnEditItem" Content="Изменить" Style="{StaticResource DashboardButton}" Margin="0,0,8,0" Click="BtnEditItem_Click"/>
+                        <Button x:Name="BtnDeleteItem" Content="Удалить" Style="{StaticResource DashboardButton}" Click="BtnDeleteItem_Click"/>
+                    </StackPanel>
+                    <DataGrid x:Name="ShopGrid" Grid.Row="1" Style="{StaticResource BrandDataGrid}" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single" SelectionUnit="FullRow"
+                              CanUserAddRows="False" CanUserDeleteRows="False">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Название" Binding="{Binding name}" Width="200" />
+                            <DataGridTextColumn Header="Тип" Binding="{Binding type}" Width="80" />
+                            <DataGridTextColumn Header="Цена" Binding="{Binding price}" Width="80" />
+                            <DataGridTextColumn Header="Файл" Binding="{Binding asset_path}" Width="*" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+            <TabItem Header="Игровое поле" x:Name="TabBoard">
+                <TabControl Margin="10">
+                    <TabItem Header="Клетки поля">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                                <Button x:Name="BtnRefreshBoard" Content="Обновить" Style="{StaticResource DashboardButton}" Margin="0,0,6,0" Click="BtnRefreshBoard_Click"/>
+                                <Button x:Name="BtnAddCell" Content="Добавить клетку" Style="{StaticResource DashboardButton}" Margin="0,0,6,0" Click="BtnAddCell_Click"/>
+                                <Button x:Name="BtnEditCell" Content="Изменить" Style="{StaticResource DashboardButton}" Margin="0,0,6,0" Click="BtnEditCell_Click"/>
+                                <Button x:Name="BtnDeleteCell" Content="Удалить" Style="{StaticResource DashboardButton}" Margin="0,0,6,0" Click="BtnDeleteCell_Click"/>
+                                <TextBlock x:Name="TbBoardHint" VerticalAlignment="Center" Margin="8,0,0,0" Text="Перетащите строку для смены порядка, затем нажмите «Сохранить порядок»" Foreground="Gray" FontSize="11"/>
+                            </StackPanel>
+                            <ListBox x:Name="BoardCellsList" Grid.Row="1" AllowDrop="True"
+                                     PreviewMouseLeftButtonDown="BoardCellsList_PreviewMouseLeftButtonDown"
+                                     PreviewMouseMove="BoardCellsList_PreviewMouseMove"
+                                     PreviewMouseLeftButtonUp="BoardCellsList_PreviewMouseLeftButtonUp"
+                                     Drop="BoardCellsList_Drop" DragOver="BoardCellsList_DragOver">
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock>
+                                            <TextBlock.Text>
+                                                <MultiBinding StringFormat="{}{0}: {1} ({2})">
+                                                    <Binding Path="position"/>
+                                                    <Binding Path="name"/>
+                                                    <Binding Path="type"/>
+                                                </MultiBinding>
+                                            </TextBlock.Text>
+                                        </TextBlock>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                            <Button x:Name="BtnSaveBoardOrder" Grid.Row="1" Content="Сохранить порядок" Style="{StaticResource DashboardButton}" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,10,10" Click="BtnSaveBoardOrder_Click"/>
+                        </Grid>
+                    </TabItem>
+                    <TabItem Header="Карточки шанса">
+                        <Grid Margin="0,8,0,0">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                                <Button x:Name="BtnRefreshChance" Content="Обновить" Style="{StaticResource DashboardButton}" Margin="0,0,6,0" Click="BtnRefreshChance_Click"/>
+                                <Button x:Name="BtnAddChance" Content="Добавить" Style="{StaticResource DashboardButton}" Margin="0,0,6,0" Click="BtnAddChance_Click"/>
+                                <Button x:Name="BtnEditChance" Content="Изменить" Style="{StaticResource DashboardButton}" Margin="0,0,6,0" Click="BtnEditChance_Click"/>
+                                <Button x:Name="BtnDeleteChance" Content="Удалить" Style="{StaticResource DashboardButton}" Click="BtnDeleteChance_Click"/>
+                            </StackPanel>
+                            <DataGrid x:Name="ChanceGrid" Grid.Row="1" Style="{StaticResource BrandDataGrid}" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single" SelectionUnit="FullRow"
+                                      CanUserAddRows="False" CanUserDeleteRows="False">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Описание" Binding="{Binding description}" Width="*"/>
+                                    <DataGridTextColumn Header="Действие" Binding="{Binding action_type}" Width="140"/>
+                                    <DataGridTextColumn Header="Значение" Binding="{Binding value}" Width="70"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </Grid>
+                    </TabItem>
+                    <TabItem Header="Карточки казны">
+                        <Grid Margin="0,8,0,0">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                                <Button x:Name="BtnRefreshChest" Content="Обновить" Style="{StaticResource DashboardButton}" Margin="0,0,6,0" Click="BtnRefreshChest_Click"/>
+                                <Button x:Name="BtnAddChest" Content="Добавить" Style="{StaticResource DashboardButton}" Margin="0,0,6,0" Click="BtnAddChest_Click"/>
+                                <Button x:Name="BtnEditChest" Content="Изменить" Style="{StaticResource DashboardButton}" Margin="0,0,6,0" Click="BtnEditChest_Click"/>
+                                <Button x:Name="BtnDeleteChest" Content="Удалить" Style="{StaticResource DashboardButton}" Click="BtnDeleteChest_Click"/>
+                            </StackPanel>
+                            <DataGrid x:Name="ChestGrid" Grid.Row="1" Style="{StaticResource BrandDataGrid}" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single" SelectionUnit="FullRow"
+                                      CanUserAddRows="False" CanUserDeleteRows="False">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Описание" Binding="{Binding description}" Width="*"/>
+                                    <DataGridTextColumn Header="Действие" Binding="{Binding action_type}" Width="140"/>
+                                    <DataGridTextColumn Header="Значение" Binding="{Binding value}" Width="70"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </Grid>
+                    </TabItem>
+                </TabControl>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Window>

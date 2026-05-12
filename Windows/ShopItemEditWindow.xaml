@@ -1,0 +1,36 @@
+<Window x:Class="monopolyDesktop.ShopItemEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Предмет магазина" Height="340" Width="420"
+        WindowStartupLocation="CenterOwner"
+        Background="#e8e0d5" ResizeMode="NoResize">
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto" Margin="0,0,0,16">
+            <StackPanel>
+                <TextBlock Text="Название" Margin="0,0,0,4" />
+                <TextBox x:Name="TbName" Padding="8,6" Margin="0,0,0,12" />
+                <TextBlock Text="Тип" Margin="0,0,0,4" />
+                <ComboBox x:Name="CbType" Width="160" HorizontalAlignment="Left" Margin="0,0,0,12" SelectedIndex="0">
+                    <ComboBoxItem Content="theme" />
+                    <ComboBoxItem Content="skin" />
+                    <ComboBoxItem Content="avatar" />
+                </ComboBox>
+                <TextBlock Text="Цена (монеты)" Margin="0,0,0,4" />
+                <TextBox x:Name="TbPrice" Padding="8,6" Margin="0,0,0,8" />
+                <TextBlock Text="Картинка (для нового предмета — обязательно)" Margin="0,0,0,4" />
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,0">
+                    <TextBox x:Name="TbImagePath" IsReadOnly="True" Width="220" Padding="6,4" VerticalAlignment="Center" Margin="0,0,8,0" />
+                    <Button x:Name="BtnBrowse" Content="Обзор..." Width="80" Click="BtnBrowse_Click" />
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button x:Name="BtnOk" Content="OK" Width="90" Height="28" Margin="0,0,8,0" Click="BtnOk_Click" IsDefault="True" />
+            <Button Content="Отмена" Width="90" Height="28" IsCancel="True" Click="BtnCancel_Click" />
+        </StackPanel>
+    </Grid>
+</Window>
